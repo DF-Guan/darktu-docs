@@ -18,9 +18,13 @@ test("public/robots.txt permits major web search and generative AI crawlers", ()
   assert(content.includes("User-agent: Yeti"));
   assert(content.includes("User-agent: SeznamBot"));
   assert(content.includes("User-agent: GPTBot"));
-  assert(content.includes("User-agent: ClaudeBot"));
   assert(content.includes("User-agent: PerplexityBot"));
   assert(content.includes("User-agent: Google-Extended"));
+  assert(/User-agent:\s*ClaudeBot\r?\nDisallow:\s*\//.test(content), "ClaudeBot must be disallowed");
+  assert(/User-agent:\s*Claude-Web\r?\nDisallow:\s*\//.test(content), "Claude-Web must be disallowed");
+  assert(/User-agent:\s*Claude-User\r?\nDisallow:\s*\//.test(content), "Claude-User must be disallowed");
+  assert(/User-agent:\s*Claude-SearchBot\r?\nDisallow:\s*\//.test(content), "Claude-SearchBot must be disallowed");
+  assert(/User-agent:\s*anthropic-ai\r?\nDisallow:\s*\//.test(content), "anthropic-ai must be disallowed");
   assert(content.includes("Sitemap: https://docs.darktu.com/sitemap.xml"));
 });
 
@@ -77,4 +81,24 @@ test("index.html interactive buttons and modals satisfy accessibility semantics"
   // Search dialog accessibility
   assert(html.includes('id="searchModalOverlay" class="search-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle"'));
   assert(html.includes('id="searchModalTitle" class="sr-only"'));
+});
+
+test("LICENSE, package.json, tdmrep.json, and _headers enforce MITNC-1.0 & TDM reservation", () => {
+  const rootDir = path.resolve(__dirname, "..");
+  const license = fs.readFileSync(path.join(rootDir, "LICENSE"), "utf8");
+  assert(license.includes("MIT + NO CLAUDE License (MITNC-1.0)"));
+  assert(license.includes("Anthropic, PBC"));
+  assert(license.includes("Article 4(3) of EU Directive 2019/790"));
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  assert.equal(pkg.license, "SEE LICENSE IN LICENSE");
+
+  const tdm = JSON.parse(fs.readFileSync(path.join(rootDir, "public/.well-known/tdmrep.json"), "utf8"));
+  assert(Array.isArray(tdm) && tdm.length >= 1);
+  assert.equal(tdm[0]["tdm-reservation"], 1);
+  assert(typeof tdm[0]["tdm-policy"] === "string" && tdm[0]["tdm-policy"].endsWith("/LICENSE"));
+
+  const headers = fs.readFileSync(path.join(rootDir, "public/_headers"), "utf8");
+  assert(headers.includes("TDM-Reservation: 1"));
+  assert(headers.includes("TDM-Policy:"));
 });
