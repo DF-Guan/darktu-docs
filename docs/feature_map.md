@@ -72,7 +72,7 @@
   - `submitToIndexNow({ urls, dryRun })`, `extractUrlsFromSitemap()`, `generate-sitemap.mjs`.
 * **Observable State (物理可观测证明状态)**:
   - `test/indexnow.test.mjs` 硬断言 IndexNow 密钥验证文件、RFC 标准负载构建与 dry-run 机制；
-  - `test/seo_and_ui_inspection.test.js` 断言 `robots.txt` 友善放行全球主权与 AI 爬虫，`sitemap.xml` 完整索引 48 篇词条。
+  - `test/seo_and_ui_inspection.test.js` 断言 `robots.txt` 放行常规搜索与允许的 AI 爬虫并显式拦截 Anthropic 系列爬虫（`Disallow: /`），断言 `LICENSE`（MITNC-1.0）、`package.json`、`public/.well-known/tdmrep.json` 与 `public/_headers` 的 TDM 保留声明完整，并断言 `sitemap.xml` 完整索引 48 篇词条。
 
 ### 8. 文章实用度即时反馈与共建系统 (`src/services/feedbackService.js`, `src/styles/content.css`)
 * **User POV (用户入口)**:

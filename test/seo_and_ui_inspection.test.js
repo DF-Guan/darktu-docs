@@ -82,3 +82,23 @@ test("index.html interactive buttons and modals satisfy accessibility semantics"
   assert(html.includes('id="searchModalOverlay" class="search-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle"'));
   assert(html.includes('id="searchModalTitle" class="sr-only"'));
 });
+
+test("LICENSE, package.json, tdmrep.json, and _headers enforce MITNC-1.0 & TDM reservation", () => {
+  const rootDir = path.resolve(__dirname, "..");
+  const license = fs.readFileSync(path.join(rootDir, "LICENSE"), "utf8");
+  assert(license.includes("MIT + NO CLAUDE License (MITNC-1.0)"));
+  assert(license.includes("Anthropic, PBC"));
+  assert(license.includes("Article 4(3) of EU Directive 2019/790"));
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8"));
+  assert.equal(pkg.license, "SEE LICENSE IN LICENSE");
+
+  const tdm = JSON.parse(fs.readFileSync(path.join(rootDir, "public/.well-known/tdmrep.json"), "utf8"));
+  assert(Array.isArray(tdm) && tdm.length >= 1);
+  assert.equal(tdm[0]["tdm-reservation"], 1);
+  assert(typeof tdm[0]["tdm-policy"] === "string" && tdm[0]["tdm-policy"].endsWith("/LICENSE"));
+
+  const headers = fs.readFileSync(path.join(rootDir, "public/_headers"), "utf8");
+  assert(headers.includes("TDM-Reservation: 1"));
+  assert(headers.includes("TDM-Policy:"));
+});
