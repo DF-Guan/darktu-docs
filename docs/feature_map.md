@@ -67,7 +67,7 @@
 
 ### 7. 全球搜索引擎收录矩阵与 IndexNow 实时推送 (`scripts/submit-indexnow.mjs`, `public/robots.txt`, `public/sitemap.xml`)
 * **User POV (用户入口)**:
-  - 全球搜索引擎（Google、Bing、Yandex、Naver、Seznam、百度）与各大生成式 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot 等）快速索引 48 篇知识库词条，AI 问答无缝进行可信源权威归因。
+  - 全球搜索引擎（Google、Bing、Yandex、Naver、Seznam、百度）与允许的生成式 AI 爬虫（GPTBot、PerplexityBot 等）快速索引 48 篇知识库词条，同时按 MITNC-1.0 协议对 Anthropic / Claude 爬虫（ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai）显式执行 `Disallow: /` 拦截。
 * **Agent Drive (机器驱动 API)**:
   - `submitToIndexNow({ urls, dryRun })`, `extractUrlsFromSitemap()`, `generate-sitemap.mjs`.
 * **Observable State (物理可观测证明状态)**:

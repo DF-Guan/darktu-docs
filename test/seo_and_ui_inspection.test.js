@@ -18,9 +18,13 @@ test("public/robots.txt permits major web search and generative AI crawlers", ()
   assert(content.includes("User-agent: Yeti"));
   assert(content.includes("User-agent: SeznamBot"));
   assert(content.includes("User-agent: GPTBot"));
-  assert(content.includes("User-agent: ClaudeBot"));
   assert(content.includes("User-agent: PerplexityBot"));
   assert(content.includes("User-agent: Google-Extended"));
+  assert(/User-agent:\s*ClaudeBot\r?\nDisallow:\s*\//.test(content), "ClaudeBot must be disallowed");
+  assert(/User-agent:\s*Claude-Web\r?\nDisallow:\s*\//.test(content), "Claude-Web must be disallowed");
+  assert(/User-agent:\s*Claude-User\r?\nDisallow:\s*\//.test(content), "Claude-User must be disallowed");
+  assert(/User-agent:\s*Claude-SearchBot\r?\nDisallow:\s*\//.test(content), "Claude-SearchBot must be disallowed");
+  assert(/User-agent:\s*anthropic-ai\r?\nDisallow:\s*\//.test(content), "anthropic-ai must be disallowed");
   assert(content.includes("Sitemap: https://docs.darktu.com/sitemap.xml"));
 });
 
