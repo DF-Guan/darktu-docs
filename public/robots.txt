@@ -36,11 +36,21 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+# Exclude Anthropic / Claude crawlers and AI scrapers
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Claude-Web
-Allow: /
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: PerplexityBot
 Allow: /

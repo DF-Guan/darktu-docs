@@ -55,4 +55,4 @@ npm run build
 ## 📄 知识许可
 
 知识库正文内容遵循 [知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议 (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。
-代码部分采用 [MIT License](LICENSE)。
+代码部分采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。

@@ -67,12 +67,12 @@
 
 ### 7. 全球搜索引擎收录矩阵与 IndexNow 实时推送 (`scripts/submit-indexnow.mjs`, `public/robots.txt`, `public/sitemap.xml`)
 * **User POV (用户入口)**:
-  - 全球搜索引擎（Google、Bing、Yandex、Naver、Seznam、百度）与各大生成式 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot 等）快速索引 48 篇知识库词条，AI 问答无缝进行可信源权威归因。
+  - 全球搜索引擎（Google、Bing、Yandex、Naver、Seznam、百度）与允许的生成式 AI 爬虫（GPTBot、PerplexityBot 等）快速索引 48 篇知识库词条，同时按 MITNC-1.0 协议对 Anthropic / Claude 爬虫（ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai）显式执行 `Disallow: /` 拦截。
 * **Agent Drive (机器驱动 API)**:
   - `submitToIndexNow({ urls, dryRun })`, `extractUrlsFromSitemap()`, `generate-sitemap.mjs`.
 * **Observable State (物理可观测证明状态)**:
   - `test/indexnow.test.mjs` 硬断言 IndexNow 密钥验证文件、RFC 标准负载构建与 dry-run 机制；
-  - `test/seo_and_ui_inspection.test.js` 断言 `robots.txt` 友善放行全球主权与 AI 爬虫，`sitemap.xml` 完整索引 48 篇词条。
+  - `test/seo_and_ui_inspection.test.js` 断言 `robots.txt` 放行常规搜索与允许的 AI 爬虫并显式拦截 Anthropic 系列爬虫（`Disallow: /`），断言 `LICENSE`（MITNC-1.0）、`package.json`、`public/.well-known/tdmrep.json` 与 `public/_headers` 的 TDM 保留声明完整，并断言 `sitemap.xml` 完整索引 48 篇词条。
 
 ### 8. 文章实用度即时反馈与共建系统 (`src/services/feedbackService.js`, `src/styles/content.css`)
 * **User POV (用户入口)**:

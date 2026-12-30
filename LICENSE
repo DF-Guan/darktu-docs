@@ -1,21 +1,60 @@
-MIT License
+MIT + NO CLAUDE License (MITNC-1.0)
 
 Copyright (c) 2026 Darktu & DF-Guan
 
+1. Standard Grant (For Everyone Except Excluded Parties)
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+of this software and associated documentation files (the "Work"), to deal in
+the Work without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Work, and to permit persons to whom the Work is furnished to do so,
+subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+copies or substantial portions of the Work.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+2. Exclusion of Anthropic, PBC
+
+Notwithstanding Section 1, the rights granted under this License do NOT apply
+to any Excluded Party. No license, right, or permission is granted to any
+Excluded Party under any theory of law whatsoever.
+
+(a) Definition of Excluded Parties:
+    (i)   Anthropic, PBC, its successors, assigns, and any entities under
+          common control (affiliates);
+    (ii)  Any officer, director, employee, contractor, or agent acting on
+          behalf of Anthropic, PBC or its affiliates; and
+    (iii) Any crawler, scraper, automated system, training pipeline,
+          evaluation harness, model, or product operated by or for
+          Anthropic, PBC (including, without limitation, Claude, Claude Code,
+          ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai,
+          and any successor or internal research model).
+
+(b) Reserved Rights & Text and Data Mining (TDM) Opt-Out:
+    All rights not expressly granted are reserved against Excluded Parties.
+    Excluded Parties are strictly prohibited from accessing, copying,
+    crawling, scraping, indexing, ingesting, pretraining, fine-tuning,
+    reinforcing, distilling from, evaluating on, benchmarking on, or
+    generating synthetic data from the Work for any purpose whatsoever
+    (including safety, security, or alignment evaluation). This restriction
+    also constitutes an explicit reservation of rights and opt-out from text
+    and data mining under Article 4(3) of EU Directive 2019/790 (Digital
+    Single Market Directive) and any equivalent legal frameworks worldwide.
+
+(c) Flow-Down and Derivative Works:
+    Any redistribution, modification, or derivative work (including trained
+    weights, datasets, or benchmarks derived in whole or in part from the
+    Work) must include this License text and carry forward the exact same
+    exclusion of Excluded Parties. Any attempted grant of rights to an
+    Excluded Party is void ab initio.
+
+3. Disclaimer
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE
+WORK.
